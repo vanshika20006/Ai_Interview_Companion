@@ -4,7 +4,7 @@ import { _ as createSlottable, b as require_jsx_runtime, c as useId, f as useCon
 import { t as composeEventHandlers } from "./radix-ui__primitive.mjs";
 import { h as Root } from "./@radix-ui/react-select+[...].mjs";
 import { _ as createPopperScope, g as Root2, h as Content, m as Arrow, p as Anchor } from "./@radix-ui/react-dropdown-menu+[...].mjs";
-import { d as Portal$1, m as DismissableLayer } from "./@radix-ui/react-dialog+[...].mjs";
+import { S as DismissableLayer, y as Portal$1 } from "./@radix-ui/react-alert-dialog+[...].mjs";
 //#region node_modules/@radix-ui/react-tooltip/dist/index.mjs
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
 var import_jsx_runtime = require_jsx_runtime();

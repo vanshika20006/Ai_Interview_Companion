@@ -42,6 +42,7 @@ import { Route as AuthenticatedChatIndexRouteImport } from './routes/_authentica
 import { Route as AuthenticatedChatThreadIdRouteImport } from './routes/_authenticated/chat.$threadId'
 import { Route as AuthenticatedCodeReviewIndexRouteImport } from './routes/_authenticated/code-review.index'
 import { Route as AuthenticatedCodeReviewIdRouteImport } from './routes/_authenticated/code-review.$id'
+import { Route as AuthenticatedCommunityIndexRouteImport } from './routes/_authenticated/community.index'
 import { Route as AuthenticatedCommunityPostIdRouteImport } from './routes/_authenticated/community.$postId'
 import { Route as AuthenticatedGroupsGroupIdRouteImport } from './routes/_authenticated/groups.$groupId'
 import { Route as AuthenticatedInterviewIndexRouteImport } from './routes/_authenticated/interview.index'
@@ -220,6 +221,12 @@ const AuthenticatedCodeReviewIdRoute =
     path: '/$id',
     getParentRoute: () => AuthenticatedCodeReviewRoute,
   } as any)
+const AuthenticatedCommunityIndexRoute =
+  AuthenticatedCommunityIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedCommunityRoute,
+  } as any)
 const AuthenticatedCommunityPostIdRoute =
   AuthenticatedCommunityPostIdRouteImport.update({
     id: '/$postId',
@@ -294,6 +301,7 @@ export interface FileRoutesByFullPath {
   '/prep-packs/$slug': typeof AuthenticatedPrepPacksSlugRoute
   '/chat/': typeof AuthenticatedChatIndexRoute
   '/code-review/': typeof AuthenticatedCodeReviewIndexRoute
+  '/community/': typeof AuthenticatedCommunityIndexRoute
   '/interview/': typeof AuthenticatedInterviewIndexRoute
   '/prep-packs/': typeof AuthenticatedPrepPacksIndexRoute
 }
@@ -307,7 +315,6 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminRoute
   '/analytics': typeof AuthenticatedAnalyticsRoute
   '/bookmarks': typeof AuthenticatedBookmarksRoute
-  '/community': typeof AuthenticatedCommunityRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/groups': typeof AuthenticatedGroupsRouteWithChildren
   '/jobs': typeof AuthenticatedJobsRoute
@@ -330,6 +337,7 @@ export interface FileRoutesByTo {
   '/prep-packs/$slug': typeof AuthenticatedPrepPacksSlugRoute
   '/chat': typeof AuthenticatedChatIndexRoute
   '/code-review': typeof AuthenticatedCodeReviewIndexRoute
+  '/community': typeof AuthenticatedCommunityIndexRoute
   '/interview': typeof AuthenticatedInterviewIndexRoute
   '/prep-packs': typeof AuthenticatedPrepPacksIndexRoute
 }
@@ -372,6 +380,7 @@ export interface FileRoutesById {
   '/_authenticated/prep-packs/$slug': typeof AuthenticatedPrepPacksSlugRoute
   '/_authenticated/chat/': typeof AuthenticatedChatIndexRoute
   '/_authenticated/code-review/': typeof AuthenticatedCodeReviewIndexRoute
+  '/_authenticated/community/': typeof AuthenticatedCommunityIndexRoute
   '/_authenticated/interview/': typeof AuthenticatedInterviewIndexRoute
   '/_authenticated/prep-packs/': typeof AuthenticatedPrepPacksIndexRoute
 }
@@ -414,6 +423,7 @@ export interface FileRouteTypes {
     | '/prep-packs/$slug'
     | '/chat/'
     | '/code-review/'
+    | '/community/'
     | '/interview/'
     | '/prep-packs/'
   fileRoutesByTo: FileRoutesByTo
@@ -427,7 +437,6 @@ export interface FileRouteTypes {
     | '/admin'
     | '/analytics'
     | '/bookmarks'
-    | '/community'
     | '/dashboard'
     | '/groups'
     | '/jobs'
@@ -450,6 +459,7 @@ export interface FileRouteTypes {
     | '/prep-packs/$slug'
     | '/chat'
     | '/code-review'
+    | '/community'
     | '/interview'
     | '/prep-packs'
   id:
@@ -491,6 +501,7 @@ export interface FileRouteTypes {
     | '/_authenticated/prep-packs/$slug'
     | '/_authenticated/chat/'
     | '/_authenticated/code-review/'
+    | '/_authenticated/community/'
     | '/_authenticated/interview/'
     | '/_authenticated/prep-packs/'
   fileRoutesById: FileRoutesById
@@ -739,6 +750,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCodeReviewIdRouteImport
       parentRoute: typeof AuthenticatedCodeReviewRoute
     }
+    '/_authenticated/community/': {
+      id: '/_authenticated/community/'
+      path: '/'
+      fullPath: '/community/'
+      preLoaderRoute: typeof AuthenticatedCommunityIndexRouteImport
+      parentRoute: typeof AuthenticatedCommunityRoute
+    }
     '/_authenticated/community/$postId': {
       id: '/_authenticated/community/$postId'
       path: '/$postId'
@@ -815,11 +833,13 @@ const AuthenticatedCodeReviewRouteWithChildren =
 
 interface AuthenticatedCommunityRouteChildren {
   AuthenticatedCommunityPostIdRoute: typeof AuthenticatedCommunityPostIdRoute
+  AuthenticatedCommunityIndexRoute: typeof AuthenticatedCommunityIndexRoute
 }
 
 const AuthenticatedCommunityRouteChildren: AuthenticatedCommunityRouteChildren =
   {
     AuthenticatedCommunityPostIdRoute: AuthenticatedCommunityPostIdRoute,
+    AuthenticatedCommunityIndexRoute: AuthenticatedCommunityIndexRoute,
   }
 
 const AuthenticatedCommunityRouteWithChildren =

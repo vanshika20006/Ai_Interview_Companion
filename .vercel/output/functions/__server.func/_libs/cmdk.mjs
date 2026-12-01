@@ -1,7 +1,7 @@
 import { o as __toESM } from "../_runtime.mjs";
 import { s as require_react } from "./@ai-sdk/react+[...].mjs";
 import { c as useId, u as Primitive, v as composeRefs } from "./@radix-ui/react-accordion+[...].mjs";
-import { a as DialogOverlay, o as DialogPortal, r as DialogContent, t as Dialog } from "./@radix-ui/react-dialog+[...].mjs";
+import { d as DialogContent, l as Dialog, m as DialogPortal, p as DialogOverlay } from "./@radix-ui/react-alert-dialog+[...].mjs";
 //#region node_modules/cmdk/dist/chunk-NZJY6EH4.mjs
 var U = 1, Y$1 = .9, H = .8, J = .17, p = .1, u = .999, $ = .9999;
 var k$1 = .99, m = /[\\\/_+.#"@\[\(\{&]/, B$1 = /[\\\/_+.#"@\[\(\{&]/g, K$1 = /[\s-]/, X = /[\s-]/g;

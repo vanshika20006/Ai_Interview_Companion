@@ -2,7 +2,7 @@ import { o as __toESM } from "../_runtime.mjs";
 import { s as require_react } from "../_libs/@ai-sdk/react+[...].mjs";
 import { b as require_jsx_runtime } from "../_libs/@radix-ui/react-accordion+[...].mjs";
 import { t as cn } from "./utils-C_uf36nf.mjs";
-import { n as AvatarFallback$1, r as AvatarImage$1, t as Avatar$1 } from "../_libs/@radix-ui/react-avatar+[...].mjs";
+import { n as AvatarFallback$1, r as AvatarImage$1, t as Avatar$1 } from "../_libs/radix-ui__react-avatar.mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/avatar-CiQwCJNR.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();

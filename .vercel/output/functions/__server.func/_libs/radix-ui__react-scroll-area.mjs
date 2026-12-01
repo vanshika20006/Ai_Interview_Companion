@@ -2,7 +2,7 @@ import { o as __toESM } from "../_runtime.mjs";
 import { s as require_react } from "./@ai-sdk/react+[...].mjs";
 import { b as require_jsx_runtime, m as createContextScope, o as Presence, p as useLayoutEffect2, s as useDirection, u as Primitive, y as useComposedRefs } from "./@radix-ui/react-accordion+[...].mjs";
 import { t as composeEventHandlers } from "./radix-ui__primitive.mjs";
-import { i as useCallbackRef } from "./@radix-ui/react-avatar+[...].mjs";
+import { C as useCallbackRef } from "./@radix-ui/react-alert-dialog+[...].mjs";
 import { t as clamp } from "./radix-ui__number.mjs";
 //#region node_modules/@radix-ui/react-scroll-area/dist/index.mjs
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);

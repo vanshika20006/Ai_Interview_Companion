@@ -33,7 +33,7 @@ function renderErrorPage() {
 if (typeof globalThis.WebSocket === "undefined") globalThis.WebSocket = wrapper_default;
 var serverEntryPromise;
 async function getServerEntry() {
-	if (!serverEntryPromise) serverEntryPromise = import("./server-D55sXai7.mjs").then((m) => m.default ?? m);
+	if (!serverEntryPromise) serverEntryPromise = import("./server-D1b3cZuo.mjs").then((m) => m.default ?? m);
 	return serverEntryPromise;
 }
 async function normalizeCatastrophicSsrResponse(response) {
