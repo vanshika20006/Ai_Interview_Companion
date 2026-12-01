@@ -107,7 +107,7 @@ export const listPosts = createServerFn({ method: "GET" })
       .limit(200);
     if (error) throw new Error(error.message);
 
-    const rawPosts = allPosts ?? [];
+    const rawPosts = (allPosts ?? []).filter((p) => !p.room.startsWith("group:"));
     const ids = rawPosts.map((p) => p.id);
     const authorIds = Array.from(new Set(rawPosts.map((p) => p.author_id)));
 
@@ -254,6 +254,9 @@ export const getPost = createServerFn({ method: "GET" })
       .eq("id", data.id)
       .single();
     if (error) throw new Error(error.message);
+    if (post.room.startsWith("group:")) {
+      throw new Error("Post not found");
+    }
 
     const { data: comments } = await context.supabase
       .from("comments")
